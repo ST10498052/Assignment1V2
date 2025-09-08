@@ -5,6 +5,17 @@ public class Series {
     private Scanner scanner = new Scanner(System.in);
     private ArrayList<SeriesModel> seriesList = new ArrayList<>();
 
+    // Default constructor (for normal app use)
+    public Series() {
+        this.seriesList = new ArrayList<>();
+    }
+
+    // Helper constructor (for testing, lets you inject a list)
+    public Series(ArrayList<SeriesModel> seriesList) {
+        this.seriesList = seriesList;
+    }
+
+
     public void launchMenu() {
         System.out.println("************************");
         System.out.println("Latest series - 2025");
@@ -88,11 +99,11 @@ public class Series {
 
         for (SeriesModel series : seriesList) {
             if (series.getSeriesId().equalsIgnoreCase(searchID)) {
-                System.out.printf("%-3s %-10s", "Series Found: " ,"\n" + series);
+                System.out.printf("%-3s %-10s", "series Found: " ,"\n" + series);
                 return;
             }
         }
-        System.out.println("Series not found.");
+        System.out.println("series not found.");
 
         System.out.print("Enter 1 to launch or 0 to exit: ");
         int action = getValidInt();
@@ -116,7 +127,7 @@ public class Series {
                 return;
             }
         }
-        System.out.println("Series ID not found.");
+        System.out.println("series ID not found.");
 
         System.out.print("Enter 1 to launch or 0 to exit: ");
         int action = getValidInt();
@@ -129,7 +140,7 @@ public class Series {
     }
 
     private void deleteSeries() {
-        System.out.print("\nEnter the series ID to delete: ");
+        System.out.print("\nEnter the Series ID to delete: ");
         String id = scanner.nextLine();
 
         for (SeriesModel series : seriesList) {
@@ -143,10 +154,10 @@ public class Series {
     }
 
     private void printReport() {
-        System.out.println("\nFULL SERIES REPORT");
+        System.out.println("\nFULL Series REPORT");
         System.out.println("************************");
         if (seriesList.isEmpty()) {
-            System.out.println("No series available.");
+            System.out.println("No Series available.");
         } else {
             for (SeriesModel series : seriesList) {
                 System.out.println(series);

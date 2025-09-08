@@ -45,9 +45,10 @@ public class SeriesModel {
 
     @Override
     public String toString() {
-        return "Series ID: " + seriesId +
-                ", Name: " + seriesName +
-                ", Age Restriction: " + seriesAge +
-                ", Episodes: " + seriesNumberOfEps;
+        return "\nSeries ID: " + seriesId +
+                "\nName: " + seriesName +
+                "\nAge Restriction: " + seriesAge +
+                "\nEpisodes: " + seriesNumberOfEps +
+                "\n************************";
     }
 }
